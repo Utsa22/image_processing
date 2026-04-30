@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Interactive Image Matrix Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Image Matrix Analyzer</h1>
+        <div class="controls">
+            <input type="file" id="imageLoader" accept="image/*">
+            <button onclick="processMatrix()">Apply to the System</button>
+        </div>
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="c"></canvas>
+            </div>
+            <div class="dashboard">
+                <div class="tabs">
+                    <button onclick="changeMode('RGB')" id="btnRGB" class="active">RGB</button>
+                    <button onclick="changeMode('CMYK')" id="btnCMYK">CMYK</button>
+                    <button onclick="changeMode('HSL')" id="btnHSL">HSL</button>
+                </div>
+                <div class="result-box">
+                    <h3>Current Value</h3>
+                    <p id="displayValue">0, 0, 0</p>
+                </div>
+                <h3>8x8 Matrix Grid</h3>
+                <div id="matrixGrid" class="grid"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
