@@ -2,8 +2,6 @@ var canvas = new fabric.Canvas('c');
 var imgObj;
 var lastData = { r: 0, g: 0, b: 0, matrix: Array(8).fill(Array(8).fill(0)) };
 var currentMode = 'RGB';
-
-// ১. ইমেজ লোড করা
 document.getElementById('imageLoader').onchange = function (e) {
     var reader = new FileReader();
     reader.onload = function (event) {
@@ -20,12 +18,9 @@ document.getElementById('imageLoader').onchange = function (e) {
     }
     reader.readAsDataURL(e.target.files[0]);
 }
-
-// ২. ইমেজ রোটেট করা (সেন্টার পজিশন ঠিক রেখে)
 function rotateImage() {
     if (!imgObj) return;
 
-    // ইমেজের সেন্টার পয়েন্ট ঠিক করা যেন সাইডে সরে না যায়
     imgObj.set({
         centeredRotation: true,
         centeredScaling: true
@@ -34,14 +29,14 @@ function rotateImage() {
     let currentAngle = imgObj.angle || 0;
     imgObj.set('angle', currentAngle + 90);
 
-    // রোটেট হওয়ার পর ইমেজটিকে ক্যানভাসের মাঝখানে নিয়ে আসা
+  
     imgObj.center();
     
     imgObj.setCoords();
     canvas.renderAll();
 }
 
-// ৩. জুম ইন/আউট
+
 function zoom(multiplier) {
     let newZoom = canvas.getZoom() * multiplier;
     if (newZoom > 0.1 && newZoom < 5) {
@@ -49,7 +44,6 @@ function zoom(multiplier) {
     }
 }
 
-// ৪. ব্রাইটনেস ফিল্টার
 function applyFilter() {
     if (!imgObj) return;
     var brightnessValue = parseFloat(document.getElementById('brightness').value);
@@ -62,7 +56,6 @@ function applyFilter() {
     canvas.renderAll();
 }
 
-// ৫. ইমেজ রিসেট করা
 function resetImage() {
     if (!imgObj) return;
     imgObj.set({
@@ -76,8 +69,6 @@ function resetImage() {
     imgObj.applyFilters();
     canvas.renderAll();
 }
-
-// ৬. ম্যাট্রিক্স প্রসেসিং (এটি এখন এডিটেড ইমেজ থেকে ডেটা নেবে)
 function processMatrix() {
     if (!imgObj) {
         alert("Please upload an image first!");
@@ -119,8 +110,6 @@ function processMatrix() {
     };
     renderUI();
 }
-
-// UI রেন্ডার ফাংশন (আগের মতোই থাকবে)
 function renderUI() {
     let { r, g, b, matrix } = lastData;
     let val = "";
